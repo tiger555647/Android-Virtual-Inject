@@ -76,8 +76,17 @@ public class HomeFragment extends BaseFragment {
 
         Uri fileUri = data.getData();
 
-        if (fileUri != null && fileUri.getPath() != null && fileUri.getPath().endsWith(".so")) {
-            libraryPath = Objects.requireNonNull(fileUri.getPath()).replace("/document/primary:", Environment.getExternalStorageDirectory().getPath() + "/");
+                String fileName = null;
+        try (android.database.Cursor cursor = requireContext().getContentResolver().query(fileUri, null, null, null, null)) {
+            if (cursor != null && cursor.moveToFirst()) {
+                int column = cursor.getColumnIndex(android.provider.OpenableColumns.DISPLAY_NAME);
+                if (column >= 0) fileName = cursor.getString(column);
+            }
+        }
+        if (fileName == null) fileName = fileUri.getLastPathSegment();
+
+        if (fileName != null && fileName.toLowerCase().endsWith(".so")) {
+            libraryPath = fileName;
             Toast.makeText(getActivity(), "File Selected: " + libraryPath, Toast.LENGTH_LONG).show();
 
             // Define destination file in cache directory
