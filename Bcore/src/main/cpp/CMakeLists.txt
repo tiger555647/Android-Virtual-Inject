@@ -3,7 +3,7 @@
 
 # Sets the minimum version of CMake required to build the native library.
 
-cmake_minimum_required(VERSION 3.4.1)
+cmake_minimum_required(VERSION 3.22.1)
 enable_language(ASM)
 project(vcore)
 
@@ -52,3 +52,8 @@ target_link_libraries( # Specifies the target library.
         ${log-lib}
         z
         shadowhook::shadowhook)
+
+# 16 KB page size support (Android 15+ devices)
+target_link_options(vcore PRIVATE
+        "-Wl,-z,max-page-size=16384"
+        "-Wl,-z,common-page-size=16384")

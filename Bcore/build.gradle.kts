@@ -15,11 +15,19 @@ android {
             useSupportLibrary = true
         }
 
+        externalNativeBuild {
+            cmake {
+                arguments += "-DANDROID_SUPPORT_FLEXIBLE_PAGE_SIZES=ON"
+            }
+        }
+
         ndk.apply{
             abiFilters.add("armeabi-v7a")
             abiFilters.add("arm64-v8a")
         }
     }
+    ndkVersion = (rootProject.ext["ndkVersion"] as String)
+
     val cmake = rootProject.ext["cmakeVersion"] as String
     externalNativeBuild {
         cmake {
@@ -59,6 +67,7 @@ android {
 
     packagingOptions.apply {
         excludes.add("**/libshadowhook.so")
+        excludes.add("**/libshadowhook_nothing.so")
     }
 }
 
@@ -66,7 +75,6 @@ android {
 val ktxversion = rootProject.ext["ktx_version"] as String
 val stdlib_version = rootProject.ext["stdlib_version"] as String
 val hiddenapibypass = rootProject.ext["hiddenapibypass"] as String
-val xcrashversion = rootProject.ext["xcrashversion"] as String
 val shadowhook = rootProject.ext["shadowhook"] as String
 val googlematerial = rootProject.ext["googlematerial"] as String
 
@@ -76,10 +84,9 @@ dependencies {
     }
     implementation("androidx.core:core-ktx:$ktxversion")
     implementation("org.jetbrains.kotlin:kotlin-stdlib-jdk7:$stdlib_version")
-    implementation ("com.iqiyi.xcrash:xcrash-android-lib:$xcrashversion")
     implementation("com.google.android.material:material:$googlematerial")
     implementation ("org.lsposed.hiddenapibypass:hiddenapibypass:$hiddenapibypass")
     implementation("com.bytedance.android:shadowhook:$shadowhook")
-    implementation ("top.canyie.pine:core:0.2.8")
-    implementation ("top.canyie.pine:xposed:0.0.9")
+    implementation ("top.canyie.pine:core:0.3.0")
+    implementation ("top.canyie.pine:xposed:0.2.0")
 }

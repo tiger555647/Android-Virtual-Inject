@@ -150,7 +150,6 @@ public class BlackBoxCore extends ClientConfiguration {
             }
         }
 
-        xcrash.XCrash.init(context);
         HookManager.get().init();
     }
 
