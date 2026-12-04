@@ -130,8 +130,9 @@ public class Reflector {
             }
         } catch (Throwable e) {
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
-                List<Method> methods = HiddenApiBypass.getDeclaredMethods(clazz);
-                for (Method method : methods) {
+                        for (Object item : HiddenApiBypass.getDeclaredMethods(clazz)) {
+                    if (!(item instanceof Method)) continue;
+                    Method method = (Method) item;
                     if (method.getName().equals(name)) {
                         method.setAccessible(true);
                         return method;
