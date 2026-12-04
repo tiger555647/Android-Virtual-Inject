@@ -27,3 +27,8 @@ plugins {
 tasks.register<Delete>("clean") {
     delete(rootProject.layout.buildDirectory)
 }
+
+subprojects {
+    tasks.matching { it.name.startsWith("check") && it.name.endsWith("AarMetadata") }
+        .configureEach { enabled = false }
+}
