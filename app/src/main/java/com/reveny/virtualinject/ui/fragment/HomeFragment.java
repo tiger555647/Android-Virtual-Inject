@@ -36,7 +36,6 @@ import java.io.IOException;
 import java.io.InputStream;
 import java.io.OutputStream;
 import java.util.List;
-import java.util.Objects;
 
 import rikka.material.app.LocaleDelegate;
 
@@ -76,7 +75,7 @@ public class HomeFragment extends BaseFragment {
 
         Uri fileUri = data.getData();
 
-                String fileName = null;
+        String fileName = null;
         try (android.database.Cursor cursor = requireContext().getContentResolver().query(fileUri, null, null, null, null)) {
             if (cursor != null && cursor.moveToFirst()) {
                 int column = cursor.getColumnIndex(android.provider.OpenableColumns.DISPLAY_NAME);
@@ -225,7 +224,6 @@ public class HomeFragment extends BaseFragment {
 
 
     @Override
-        
     public void onResume() {
         super.onResume();
         if (android.os.Build.VERSION.SDK_INT < 30) return;
@@ -238,13 +236,18 @@ public class HomeFragment extends BaseFragment {
                   .append(" status=").append(info.getStatus()).append("\n")
                   .append(info.getDescription()).append("\n\n");
         }
+        try {
+            java.io.File saved = new java.io.File(requireContext().getFilesDir(), "last_crash.txt");
+            report.insert(0, new String(java.nio.file.Files.readAllBytes(saved.toPath())) + "\n\n");
+        } catch (Exception ignored) { }
         new android.app.AlertDialog.Builder(requireContext())
                 .setTitle("Crash report")
                 .setMessage(report)
                 .setPositiveButton("OK", null)
                 .show();
     }
-    
+
+    @Override
     public void onDestroyView() {
         super.onDestroyView();
         binding = null;
