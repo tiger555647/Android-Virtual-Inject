@@ -95,6 +95,10 @@ public class HCallbackProxy implements IInjectHook, Handler.Callback {
 
     private Object getLaunchActivityItem(Object clientTransaction) {
         List<Object> mActivityCallbacks = ClientTransaction.mActivityCallbacks.get(clientTransaction);
+        // Lifecycle-only transactions (for example when closing) have no callbacks
+        if (mActivityCallbacks == null) {
+            return null;
+        }
 
         for (Object obj : mActivityCallbacks) {
             if (LaunchActivityItem.REF.getClazz().getName().equals(obj.getClass().getCanonicalName())) {
