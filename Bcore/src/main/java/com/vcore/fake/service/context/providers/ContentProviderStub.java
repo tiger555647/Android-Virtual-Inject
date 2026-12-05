@@ -7,7 +7,7 @@ import android.os.IInterface;
 import java.lang.reflect.Method;
 
 import black.android.content.AttributionSource;
-import com.vcore.app.BActivityThread;
+import com.vcore.BlackBoxCore;
 import com.vcore.fake.hook.ClassInvocationStub;
 import com.vcore.utils.compat.ContextCompat;
 
@@ -56,7 +56,7 @@ public class ContentProviderStub extends ClassInvocationStub implements BContent
                     return wrapBundle("android_id", "");
                 }
             } else if (arg.getClass().getName().equals(AttributionSource.REF.getClazz().getName())) {
-                ContextCompat.fixAttributionSourceState(arg, BActivityThread.getBUid());
+                ContextCompat.fixAttributionSourceState(arg, BlackBoxCore.getHostUid());
             }
         }
         return method.invoke(mBase, args);
