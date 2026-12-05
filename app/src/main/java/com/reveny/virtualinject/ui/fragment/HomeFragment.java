@@ -225,6 +225,26 @@ public class HomeFragment extends BaseFragment {
 
 
     @Override
+        
+    public void onResume() {
+        super.onResume();
+        if (android.os.Build.VERSION.SDK_INT < 30) return;
+        android.app.ActivityManager am = (android.app.ActivityManager) requireContext().getSystemService(android.content.Context.ACTIVITY_SERVICE);
+        StringBuilder report = new StringBuilder("Android " + android.os.Build.VERSION.RELEASE + ", " + android.os.Build.MODEL + "\n\n");
+        for (android.app.ApplicationExitInfo info : am.getHistoricalProcessExitReasons(null, 0, 8)) {
+            report.append(new java.util.Date(info.getTimestamp())).append("\n")
+                  .append(info.getProcessName())
+                  .append("\nreason=").append(info.getReason())
+                  .append(" status=").append(info.getStatus()).append("\n")
+                  .append(info.getDescription()).append("\n\n");
+        }
+        new android.app.AlertDialog.Builder(requireContext())
+                .setTitle("Crash report")
+                .setMessage(report)
+                .setPositiveButton("OK", null)
+                .show();
+    }
+    
     public void onDestroyView() {
         super.onDestroyView();
         binding = null;
