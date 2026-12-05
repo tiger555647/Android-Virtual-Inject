@@ -9,7 +9,6 @@ import black.android.content.AttributionSource;
 import black.android.content.AttributionSourceState;
 import black.android.content.ContentResolver;
 import com.vcore.BlackBoxCore;
-import com.vcore.app.BActivityThread;
 
 public class ContextCompat {
     public static final String TAG = "ContextCompat";
@@ -48,7 +47,7 @@ public class ContextCompat {
             ContentResolver.mPackageName.set(context.getContentResolver(), BlackBoxCore.getHostPkg());
 
             if (BuildCompat.isS()) {
-                fixAttributionSourceState(ContextImpl.getAttributionSource.call(context), BActivityThread.getBUid());
+                fixAttributionSourceState(ContextImpl.getAttributionSource.call(context), BlackBoxCore.getHostUid());
             }
         } catch (Exception e) {
             e.printStackTrace();
