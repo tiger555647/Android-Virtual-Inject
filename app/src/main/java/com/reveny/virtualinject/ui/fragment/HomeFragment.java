@@ -144,10 +144,19 @@ public class HomeFragment extends BaseFragment {
                 boolean isInstalled = BlackBoxCore.get().isInstalled(selectedApp, 0);
                 Log.i(TAG, "isInstalled: " + isInstalled);
                 if (!isInstalled) {
-                    Toast.makeText(requireContext(), "Failed to install", Toast.LENGTH_SHORT).show();
+                    String hint = "";
+                    try {
+                        String dir = requireContext().getPackageManager().getApplicationInfo(selectedApp, 0).nativeLibraryDir;
+                        boolean game32 = dir != null && (dir.endsWith("/arm") || dir.contains("armeabi"));
+                        boolean host64 = android.os.Process.is64Bit();
+                        if (game32 && host64) hint = "\nThis game is 32-bit. Use the 32-bit build of Virtual Inject.";
+                        else if (!game32 && !host64) hint = "\nThis game is 64-bit. Use the normal (64-bit) Virtual Inject.";
+                    } catch (Throwable ignored) {
+                    }
+                    Toast.makeText(requireContext(), "Failed to install" + hint, Toast.LENGTH_LONG).show();
+                } else {
+                    Toast.makeText(requireContext(), "Installed", Toast.LENGTH_SHORT).show();
                 }
-
-                Toast.makeText(requireContext(), "Installed", Toast.LENGTH_SHORT).show();
             } else {
                 Toast.makeText(requireContext(), "Please select an app", Toast.LENGTH_SHORT).show();
             }
