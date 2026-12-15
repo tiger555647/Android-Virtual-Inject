@@ -31,7 +31,7 @@ jobs:
 
       - name: Check 16 KB alignment
         run: |
-          APK=$(ls app/build/outputs/apk/debug/*.apk | head -n 1)
+          APK=$(ls app/build/outputs/apk/universal/debug/*.apk | head -n 1)
           OBJDUMP="$ANDROID_HOME/ndk/28.2.13676358/toolchains/llvm/prebuilt/linux-x86_64/bin/llvm-objdump"
           unzip -q "$APK" 'lib/arm64-v8a/*' -d aligncheck
           for so in aligncheck/lib/arm64-v8a/*.so; do
@@ -43,8 +43,14 @@ jobs:
           done
           "$ANDROID_HOME"/build-tools/35.0.0/zipalign -c -P 16 4 "$APK" || echo "::warning::APK zip alignment check failed"
 
-      - name: Upload Artifact
+      - name: Upload 64-bit (normal) APK
         uses: actions/upload-artifact@v6
         with:
-          name: Virtual-Inject-Debug
-          path: app/build/outputs/apk/debug/*.apk
+          name: Virtual-Inject-64bit
+          path: app/build/outputs/apk/universal/debug/*.apk
+
+      - name: Upload 32-bit APK
+        uses: actions/upload-artifact@v6
+        with:
+          name: Virtual-Inject-32bit
+          path: app/build/outputs/apk/x32/debug/*.apk
